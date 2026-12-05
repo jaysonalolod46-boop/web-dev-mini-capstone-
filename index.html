@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Evacuees Registration Center - community support during emergencies.">
+  <title>Evacuees Registration Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="publicNavbar">
+    <a class="brand" href="#home" aria-label="Evacuees Registration Center home">
+      <img src="assets/logo.webp" alt="HELP Evacuees Registration Center logo">
+      <span><strong>Evacuees</strong><small>Registration Center</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#register">Registration</a>
+      <button class="button button-small" id="openLoginBtn" type="button">Admin Login</button>
+    </nav>
+  </header>
+
+  <main id="publicSite">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">COMMUNITY EMERGENCY SUPPORT</span>
+        <h1>Helping communities.<br><span>Protecting lives.</span></h1>
+        <p>A simple registration service to help evacuation personnel organize assistance for people affected by calamities and emergencies.</p>
+        <a class="button" href="#register">Register as an evacuee <span aria-hidden="true">→</span></a>
+        <div class="hero-note"><span class="live-dot"></span> Register your household information for evacuation assistance.</div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/logo.webp" alt="HELP logo showing people supporting one another under a shelter">
+        <div class="hero-art-caption"><strong>Register · Be Safe · Get Help</strong><span>Community care starts with being counted.</span></div>
+      </div>
+    </section>
+
+    <section class="registration-section section" id="register">
+      <div class="section-heading">
+        <span class="eyebrow">EVACUEE INFORMATION</span>
+        <h2>Evacuee registration</h2>
+        <p>Please provide accurate information. Fields marked with * are required.</p>
+      </div>
+
+      <form id="registrationForm" class="panel form-panel">
+        <h3>Personal information</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Full name *</label>
+            <input id="fullName" name="fullName" type="text" maxlength="120" autocomplete="name" placeholder="Enter your complete name" required>
+          </div>
+          <div class="field">
+            <label for="age">Age *</label>
+            <input id="age" name="age" type="number" min="0" max="120" placeholder="Enter your age" required>
+          </div>
+          <div class="field">
+            <label for="gender">Gender *</label>
+            <select id="gender" name="gender" required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contact">Contact number *</label>
+            <input id="contact" name="contact" type="tel" inputmode="numeric" pattern="09[0-9]{9}" maxlength="11" placeholder="09XXXXXXXXX" required>
+            <small>For Philippine mobile numbers, enter 11 digits starting with 09.</small>
+          </div>
+          <div class="field">
+            <label for="occupation">Occupation</label>
+            <input id="occupation" name="occupation" type="text" maxlength="100" placeholder="Enter occupation">
+          </div>
+          <div class="field">
+            <label for="familySize">Number of people in household *</label>
+            <input id="familySize" name="familySize" type="number" min="1" max="100" placeholder="Including yourself" required>
+          </div>
+          <div class="field field-full">
+            <label for="address">Complete address *</label>
+            <textarea id="address" name="address" rows="3" maxlength="300" placeholder="House number, street, barangay, city" required></textarea>
+          </div>
+          <div class="field field-full">
+            <label for="emergencyContact">Emergency contact person / number</label>
+            <input id="emergencyContact" name="emergencyContact" type="text" maxlength="150" placeholder="Name and contact number">
+          </div>
+        </div>
+        <div class="form-actions">
+          <p>Your information should only be submitted to authorized evacuation personnel.</p>
+          <button class="button" type="submit">Submit registration <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="form-message" id="registrationMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer" id="publicFooter">
+    <img src="assets/logo.webp" alt="" aria-hidden="true">
+    <p>© 2026 Evacuees Registration Center · Register · Be Safe · Get Help</p>
+  </footer>
+
+  <!-- Registration confirmation -->
+  <div class="modal" id="successModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="success-mark">✓</div>
+      <h2 id="successTitle">Registration submitted</h2>
+      <p>Your registration has been saved in this browser prototype.</p>
+      <p class="registration-id" id="registrationNumber"></p>
+      <button class="button button-full" id="closeSuccessBtn" type="button">Done</button>
+    </div>
+  </div>
+
+  <!-- Admin login -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-card login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="modal-close" id="closeLoginBtn" type="button" aria-label="Close login">×</button>
+      <img class="login-logo" src="assets/logo.webp" alt="Evacuees Registration Center logo">
+      <span class="eyebrow">AUTHORIZED PERSONNEL</span>
+      <h2 id="loginTitle">Administrator login</h2>
+      <p>Sign in to manage evacuee registrations.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="error-message" id="loginError" role="alert"></p>
+        <button class="button button-full" type="submit">Login to dashboard</button>
+      </form>
+      <p class="demo-note">Demo only: username <b>admin</b>, password <b>admin123</b>.</p>
+    </div>
+  </div>
+
+  <!-- Admin dashboard -->
+  <section class="dashboard" id="dashboard" aria-label="Administrator dashboard">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="#" aria-label="Dashboard">
+        <img src="assets/logo.webp" alt="">
+        <span><strong>HELP</strong><small>Admin Panel</small></span>
+      </a>
+      <span class="sidebar-label">WORKSPACE</span>
+      <a class="sidebar-link active" href="#dashboardTop">▦ &nbsp; Overview</a>
+      <a class="sidebar-link" href="#recordsSection">♙ &nbsp; Evacuee records</a>
+      <a class="sidebar-link" href="#sheltersSection">⌂ &nbsp; Shelter management</a>
+      <a class="sidebar-link" href="#assignmentsSection">⇄ &nbsp; Shelter assignments</a>
+      <div class="sidebar-bottom">
+        <div class="admin-mini"><span class="avatar">A</span><span><b>Administrator</b><small>System admin</small></span></div>
+        <button class="logout-button" id="logoutBtn" type="button">↪ &nbsp; Log out</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main" id="dashboardTop">
+      <div class="dashboard-heading">
+        <div><span class="eyebrow">ADMINISTRATION</span><h1>Dashboard overview</h1><p>Review and manage submitted evacuee registrations.</p></div>
+        <span class="admin-status"><span class="live-dot"></span> Admin session active</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total registrations</span><strong id="totalRegistrations">0</strong><small>Household registrations</small></article>
+        <article class="stat-card"><span>Total individuals</span><strong id="totalIndividuals">0</strong><small>Reported household members</small></article>
+        <article class="stat-card"><span>Male registrants</span><strong id="maleCount">0</strong><small>Registrants identifying as male</small></article>
+        <article class="stat-card"><span>Female registrants</span><strong id="femaleCount">0</strong><small>Registrants identifying as female</small></article>
+      </div>
+
+      <section class="shelter-section" id="sheltersSection">
+        <div class="records-heading shelter-title-row">
+          <div><h2>Shelter occupancy monitoring</h2><p>Track capacity and see how many people are assigned to each designated shelter.</p></div>
+          <button class="button button-small" id="showShelterFormBtn" type="button">+ Add shelter</button>
+        </div>
+
+        <form class="panel shelter-form" id="shelterForm" hidden>
+          <h3 id="shelterFormTitle">Add evacuation shelter</h3>
+          <input type="hidden" id="shelterEditId">
+          <div class="form-grid">
+            <div class="field"><label for="shelterName">Shelter name *</label><input id="shelterName" maxlength="100" placeholder="e.g. Barangay Hall" required></div>
+            <div class="field"><label for="shelterType">Shelter type *</label><select id="shelterType" required><option value="">Select type</option><option>School</option><option>Barangay Hall</option><option>Gymnasium</option><option>Covered Court</option><option>Community Center</option><option>Other</option></select></div>
+            <div class="field"><label for="shelterLocation">Location / address *</label><input id="shelterLocation" maxlength="200" placeholder="Barangay, city" required></div>
+            <div class="field"><label for="shelterCapacity">Maximum capacity (people) *</label><input id="shelterCapacity" type="number" min="1" max="100000" required placeholder="e.g. 150"></div>
+          </div>
+          <div class="form-actions">
+            <p>Capacity is measured by the total number of people in assigned households.</p>
+            <div class="action-group"><button class="button button-small" type="submit" id="saveShelterBtn">Save shelter</button><button class="secondary-button" type="button" id="cancelShelterBtn">Cancel</button></div>
+          </div>
+        </form>
+
+        <div class="shelter-cards" id="shelterCards"></div>
+        <p class="empty-state" id="emptyShelters">No shelters added yet. Add a shelter to start assigning evacuees.</p>
+      </section>
+
+      <section class="panel records-panel assignment-panel" id="assignmentsSection">
+        <div class="records-heading">
+          <div><h2>Designated shelter assignments</h2><p>See exactly which shelter each registered household has been assigned to.</p></div>
+          <input id="assignmentSearch" class="search-input" type="search" placeholder="Search evacuee or shelter…" aria-label="Search shelter assignments">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Registration ID</th><th>Evacuee / household representative</th><th>Household size</th><th>Designated shelter</th><th>Shelter location</th><th>Assignment</th></tr></thead>
+            <tbody id="assignmentTable"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="emptyAssignments">No shelter assignments yet.</div>
+      </section>
+
+      <section class="panel records-panel" id="recordsSection">
+        <div class="records-heading">
+          <div><h2>Evacuee records</h2><p>Search, review, edit, or remove a registration.</p></div>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search name, ID, or contact…" aria-label="Search evacuee records">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Registration ID</th><th>Full name</th><th>Age</th><th>Gender</th><th>Contact</th><th>Household</th><th>Actions</th></tr></thead>
+            <tbody id="evacueeTable"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="emptyState">No registrations found.</div>
+      </section>
+      <p class="dashboard-disclaimer">Prototype notice: records are stored only in this browser. Use a secured backend and database before collecting real personal information.</p>
+    </main>
+  </section>
+
+  <!-- Assign / transfer evacuee household -->
+  <div class="modal" id="assignmentModal" aria-hidden="true">
+    <div class="modal-card edit-card" role="dialog" aria-modal="true" aria-labelledby="assignmentTitle">
+      <button class="modal-close" id="closeAssignmentBtn" type="button" aria-label="Close assignment form">×</button>
+      <span class="eyebrow">SHELTER MANAGEMENT</span>
+      <h2 id="assignmentTitle">Assign household to shelter</h2>
+      <p id="assignmentEvacueeName" class="assignment-person"></p>
+      <form id="assignmentForm">
+        <input type="hidden" id="assignmentRecordId">
+        <div class="field">
+          <label for="assignmentShelter">Designated shelter *</label>
+          <select id="assignmentShelter" required><option value="">Select an available shelter</option></select>
+          <small id="assignmentCapacityHelp">Choose a shelter with enough remaining capacity for the entire household.</small>
+        </div>
+        <p class="error-message" id="assignmentError" role="alert"></p>
+        <button class="button button-full" type="submit">Save shelter assignment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit record modal -->
+  <div class="modal" id="editModal" aria-hidden="true">
+    <div class="modal-card edit-card" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <button class="modal-close" id="closeEditBtn" type="button" aria-label="Close edit form">×</button>
+      <span class="eyebrow">RECORD MANAGEMENT</span>
+      <h2 id="editTitle">Edit evacuee record</h2>
+      <form id="editForm">
+        <input type="hidden" id="editId">
+        <div class="field"><label for="editName">Full name</label><input id="editName" required maxlength="120"></div>
+        <div class="form-grid">
+          <div class="field"><label for="editAge">Age</label><input id="editAge" type="number" min="0" max="120" required></div>
+          <div class="field"><label for="editGender">Gender</label><select id="editGender" required><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
+          <div class="field"><label for="editContact">Contact</label><input id="editContact" required pattern="09[0-9]{9}" maxlength="11"></div>
+          <div class="field"><label for="editFamilySize">Household size</label><input id="editFamilySize" type="number" min="1" max="100" required></div>
+        </div>
+        <div class="field"><label for="editAddress">Address</label><textarea id="editAddress" rows="2" required></textarea></div>
+        <div class="field"><label for="editOccupation">Occupation</label><input id="editOccupation"></div>
+        <div class="field"><label for="editEmergencyContact">Emergency contact</label><input id="editEmergencyContact"></div>
+        <button class="button button-full" type="submit">Save changes</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
